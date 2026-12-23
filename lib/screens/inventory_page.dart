@@ -15,7 +15,6 @@ class InventoryPage extends StatefulWidget {
 class _InventoryPageState extends State<InventoryPage> {
   Product? selectedProduct;
   String movementType = 'Stock In';
-
   final quantityController = TextEditingController();
 
   @override
@@ -159,7 +158,7 @@ class _InventoryPageState extends State<InventoryPage> {
     Color color,
   ) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
@@ -167,23 +166,25 @@ class _InventoryPageState extends State<InventoryPage> {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
                 child: Text(
                   title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: Colors.grey,
                     fontSize: 12,
                   ),
                 ),
               ),
-              Icon(icon, color: color),
+              const SizedBox(width: 8),
+              Icon(icon, color: color, size: 22),
             ],
           ),
-          const SizedBox(height: 18),
           Text(
             value,
             style: const TextStyle(
@@ -199,7 +200,6 @@ class _InventoryPageState extends State<InventoryPage> {
 
   String dateLabel(DateTime date) {
     String two(int value) => value.toString().padLeft(2, '0');
-
     return '${two(date.day)}/${two(date.month)}/${date.year} '
         '${two(date.hour)}:${two(date.minute)}';
   }
@@ -262,13 +262,19 @@ class _InventoryPageState extends State<InventoryPage> {
                           ? 2
                           : 1;
 
+                  final ratio = columns == 4
+                      ? 1.5
+                      : columns == 2
+                          ? 2.0
+                          : 3.2;
+
                   return GridView.count(
                     crossAxisCount: columns,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     crossAxisSpacing: 16,
                     mainAxisSpacing: 16,
-                    childAspectRatio: columns == 1 ? 3.2 : 1.8,
+                    childAspectRatio: ratio,
                     children: [
                       summaryCard(
                         'Total Stock Units',
@@ -339,9 +345,7 @@ class _InventoryPageState extends State<InventoryPage> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: const Color(0xFFEEEEF2),
-                  ),
+                  border: Border.all(color: const Color(0xFFEEEEF2)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -414,9 +418,7 @@ class _InventoryPageState extends State<InventoryPage> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: const Color(0xFFEEEEF2),
-                  ),
+                  border: Border.all(color: const Color(0xFFEEEEF2)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
